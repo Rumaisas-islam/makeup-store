@@ -19,29 +19,36 @@ class MakeupWorld:
       if product.replace(" ","").isalpha():
         break
       else:
-        print("Invalid input!Product should only contains alphabets")
+        print("Invalid input! Product should only contains alphabets")
+    while True:
+      color=input("Enter product color: ").strip()
+      if color.replace(" ","").isalpha():
+        break
+      else:
+        print("Invalid input! Color should only contains alphabets")
     while True:
       price=input("Enter product price: ").strip()
       if price.isdigit():
         break
       else:
-        print("Invalid input!Price should only contains numbers")
+        print("Invalid input! Price should only contains numbers")
     while True:
       company=input("Enter product company: ").strip()
       if company.replace(" ","").isalpha():
         break
       else:
-        print("Invalid input!Company should only contain alphabets")
+        print("Invalid input! Company should only contain alphabets")
     while True:
       use=input("Enter use of product: ").strip()
       if use.replace(" ","").isalpha():
         break
       else:
-        print("Invalid input!Use should only contains alphabets")
+        print("Invalid input! Use should only contains alphabets")
 
     try:
       with open(self.filename,"a",encoding="UTF-8") as f:
         f.write(f"Product:{product}\n")
+        f.write(f"Color:{color}\n")
         f.write(f"Price:{price}\n")
         f.write(f"Company:{company}\n")
         f.write(f"Use:{use}\n")
@@ -141,6 +148,12 @@ class MakeupWorld:
               else:
                 print("Invalid input! Product should only contains alphabets")
             while True:
+              color=input("Enter color name: ").strip()
+              if color.replace(" ","").isalpha():
+                break
+              else:
+                print("Invalid input! Color should only contains alphabets")
+            while True:
               price=input("Enter product price: ").strip()
               if price.isdigit():
                 break
@@ -160,6 +173,7 @@ class MakeupWorld:
                 print("Invalid input! Use should only contains alphabets")
             
             new_lines.append(f"Product:{product}\n")
+            new_lines.append(f"Color:{color}\n")
             new_lines.append(f"Price:{price}\n")
             new_lines.append(f"Company:{company}\n")
             new_lines.append(f"Use:{use}\n")
