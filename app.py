@@ -44,6 +44,7 @@ class MakeupWorld:
         f.write("---------------------------\n")
     except Exception as e:
       print(f"Error saving:{e}")
+
   def search_product(self,field):
     try:
       with open(self.filename,"r",encoding="UTF-8") as f:
@@ -72,6 +73,7 @@ class MakeupWorld:
       block=[]
     if not found:
       print(f"No product found with that {field.lower()} name")
+  
   def delete_product(self,field):
     try:
       with open(self.filename,"r",encoding="UTF-8") as f:
@@ -106,6 +108,7 @@ class MakeupWorld:
       print("Selected product deleted")
     else:
       print(f"No product found with that {field.lower()} name")
+
   def edit_product(self,field):
     try:
       with open(self.filename,"r",encoding="UTF-8") as f:
@@ -170,6 +173,7 @@ class MakeupWorld:
       print("Selected product updated successfully.")
     else:
       print(f"No product found with that {field.lower()} name")
+
   def list_product_names(self):
     try:
       with open(self.filename,"r",encoding="UTF-8") as f:
@@ -184,6 +188,7 @@ class MakeupWorld:
         print(f"{idx}.{product}")
     else:
       print("No product found")
+
   def print_all_products(self):
     try:
       with open(self.filename,"r",encoding="UTF-8") as f:
@@ -206,6 +211,7 @@ class MakeupWorld:
         block.append(line)
     if not found:
       print("No products found")
+
 if __name__ == "__main__":
   obj=MakeupWorld()
   while True:
