@@ -1,7 +1,11 @@
+from pathlib import Path
 import re
+
 class MakeupWorld:
-  def __init__(self,filename="record.txt"):
-    self.filename=filename
+  def __init__(self,filename=None):
+    if filename is None:
+      self.filename = str(Path(__file__).resolve().parent / "record.txt")
+
   def create_backup(self):
     import shutil
     backup_file = self.filename.replace(".txt"," backup.txt")
@@ -44,15 +48,16 @@ class MakeupWorld:
         f.write("---------------------------\n")
     except Exception as e:
       print(f"Error saving:{e}")
-  def search_product(self,field):
+
+  def search_product(self):
     try:
       with open(self.filename,"r",encoding="UTF-8") as f:
         lines=f.readlines()
     except FileNotFoundError:
       print("No file found")
       return
-    value=input(f"Enter the {field.lower()} to search product: ").strip()
-    pattern = rf"(?i)^{re.escape(field)}:\s*{re.escape(value)}$"
+    value=input("Enter the product or company name you want to search: ").strip()
+    pattern = rf"(?i)^(Product|Company):\s*{re.escape(value)}$"
     block=[]
     found=False
     for line in lines:
@@ -71,17 +76,18 @@ class MakeupWorld:
         found=True
       block=[]
     if not found:
-      print(f"No product found with that {field.lower()} name")
-  def delete_product(self,field):
+      print("No product was found with that name")
+  
+  def delete_product(self):
     try:
       with open(self.filename,"r",encoding="UTF-8") as f:
         lines=f.readlines()
     except FileNotFoundError:
       print("No filefound")
       return
-    value=input(f"Enter the {field.lower()} to delete product: ").strip()
+    value=input("Enter the product or company name of the product you want to delete: ").strip()
     block,new_lines=[],[]
-    pattern = rf"(?i)^{re.escape(field)}:\s*{re.escape(value)}$"
+    pattern = rf"(?i)^(Product|Company):\s*{re.escape(value)}$"
     found_any=False
     for line in lines:
       if line.strip()=="---------------------------":
@@ -105,16 +111,17 @@ class MakeupWorld:
         f.writelines(new_lines)
       print("Selected product deleted")
     else:
-      print(f"No product found with that {field.lower()} name")
-  def edit_product(self,field):
+      print("No product was deleted")
+
+  def edit_product(self):
     try:
       with open(self.filename,"r",encoding="UTF-8") as f:
         lines=f.readlines()
     except FileNotFoundError:
       print("No file found")
       return
-    value=input(f"Enter the {field.lower()} to edit product: ").strip()
-    pattern = rf"(?i)^{re.escape(field)}:\s*{re.escape(value)}$"
+    value=input("Enter the product or company name of the product you want to edit: ").strip()
+    pattern = rf"(?i)^(Product|Company):\s*{re.escape(value)}$"
     new_lines,block=[],[]
     found_any=False
     for line in lines:
@@ -132,25 +139,25 @@ class MakeupWorld:
               if product.replace(" ","").isalpha():
                 break
               else:
-                print("Invalid input!Product should only contains alphabets")
+                print("Invalid input! Product should only contains alphabets")
             while True:
               price=input("Enter product price: ").strip()
               if price.isdigit():
                 break
               else:
-                print("Invalid input!Price should only contains numbers")
+                print("Invalid input! Price should only contains numbers")
             while True:
               company=input("Enter product company: ").strip()
               if company.replace(" ","").isalpha():
                 break
               else:
-                print("Invalid input!Company should only contain alphabets")
+                print("Invalid input! Company should only contain alphabets")
             while True:
               use=input("Enter use of product: ").strip()
               if use.replace(" ","").isalpha():
                 break
               else:
-                print("Invalid input!Use should only contains alphabets")
+                print("Invalid input! Use should only contains alphabets")
             
             new_lines.append(f"Product:{product}\n")
             new_lines.append(f"Price:{price}\n")
@@ -169,7 +176,8 @@ class MakeupWorld:
         f.writelines(new_lines)
       print("Selected product updated successfully.")
     else:
-      print(f"No product found with that {field.lower()} name")
+      print("No product was updated")
+
   def list_product_names(self):
     try:
       with open(self.filename,"r",encoding="UTF-8") as f:
@@ -184,6 +192,7 @@ class MakeupWorld:
         print(f"{idx}.{product}")
     else:
       print("No product found")
+
   def print_all_products(self):
     try:
       with open(self.filename,"r",encoding="UTF-8") as f:
@@ -206,6 +215,7 @@ class MakeupWorld:
         block.append(line)
     if not found:
       print("No products found")
+
 if __name__ == "__main__":
   obj=MakeupWorld()
   while True:
@@ -220,23 +230,11 @@ if __name__ == "__main__":
     if choice == '1':
       obj.add_product()
     elif choice == '2':
-      field=input("Search by (Product/Company): ").strip().capitalize()
-      if field in ["Product","Company"]:
-        obj.search_product(field)
-      else:
-        print("Invalid input!Please enter Product or Company")
+      obj.search_product()
     elif choice == "3":
-      field=input("Delete by (Product/Company): ").strip().capitalize()
-      if field in ["Product" , "Company"]:
-        obj.delete_product(field)
-      else:
-        print("Invalid input!Please enter Product or Company")
+      obj.delete_product()
     elif choice == "4":
-      field=input("Edit by (Product/Company): ").strip().capitalize()
-      if field in ["Product" ,"Company"]:
-        obj.edit_product(field)
-      else:
-        print("Invalid input!Please enter Product or Company")
+      obj.edit_product()
     elif choice == "5":
       obj.list_product_names()
     elif choice == "6":
