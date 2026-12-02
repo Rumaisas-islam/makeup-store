@@ -1,7 +1,11 @@
+from pathlib import Path
 import re
+
 class MakeupWorld:
-  def __init__(self,filename="record.txt"):
-    self.filename=filename
+  def __init__(self,filename=None):
+    if filename is None:
+      self.filename = str(Path(__file__).resolve().parent / "record.txt")
+
   def create_backup(self):
     import shutil
     backup_file = self.filename.replace(".txt"," backup.txt")
@@ -45,15 +49,15 @@ class MakeupWorld:
     except Exception as e:
       print(f"Error saving:{e}")
 
-  def search_product(self,field):
+  def search_product(self):
     try:
       with open(self.filename,"r",encoding="UTF-8") as f:
         lines=f.readlines()
     except FileNotFoundError:
       print("No file found")
       return
-    value=input(f"Enter the {field.lower()} to search product: ").strip()
-    pattern = rf"(?i)^{re.escape(field)}:\s*{re.escape(value)}$"
+    value=input("Enter the product or company name you want to search: ").strip()
+    pattern = rf"(?i)^(Product|Company):\s*{re.escape(value)}$"
     block=[]
     found=False
     for line in lines:
@@ -72,7 +76,7 @@ class MakeupWorld:
         found=True
       block=[]
     if not found:
-      print(f"No product found with that {field.lower()} name")
+      print("No product was found with that name")
   
   def delete_product(self,field):
     try:
@@ -226,11 +230,7 @@ if __name__ == "__main__":
     if choice == '1':
       obj.add_product()
     elif choice == '2':
-      field=input("Search by (Product/Company): ").strip().capitalize()
-      if field in ["Product","Company"]:
-        obj.search_product(field)
-      else:
-        print("Invalid input!Please enter Product or Company")
+      obj.search_product()
     elif choice == "3":
       field=input("Delete by (Product/Company): ").strip().capitalize()
       if field in ["Product" , "Company"]:
