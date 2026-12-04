@@ -19,19 +19,19 @@ class MakeupWorld:
       if product.replace(" ","").isalpha():
         break
       else:
-        print("Invalid input! Product should only contains alphabets")
+        print("Invalid input! Product should only contain alphabets")
     while True:
       color=input("Enter product color: ").strip()
       if color.replace(" ","").isalpha():
         break
       else:
-        print("Invalid input! Color should only contains alphabets")
+        print("Invalid input! Color should only contain alphabets")
     while True:
       price=input("Enter product price: ").strip()
       if price.isdigit():
         break
       else:
-        print("Invalid input! Price should only contains numbers")
+        print("Invalid input! Price should only contain numbers")
     while True:
       company=input("Enter product company: ").strip()
       if company.replace(" ","").isalpha():
@@ -43,7 +43,13 @@ class MakeupWorld:
       if use.replace(" ","").isalpha():
         break
       else:
-        print("Invalid input! Use should only contains alphabets")
+        print("Invalid input! Use should only contain alphabets")
+    while True:
+      stock=input("Enter how much stock you have: ").strip()
+      if stock.isdigit():
+        break
+      else:
+        print("Invalid input! Stock should only contain numbers")
 
     try:
       with open(self.filename,"a",encoding="UTF-8") as f:
@@ -52,6 +58,7 @@ class MakeupWorld:
         f.write(f"Price:{price}\n")
         f.write(f"Company:{company}\n")
         f.write(f"Use:{use}\n")
+        f.write(f"Stock:{stock}\n")
         f.write("---------------------------\n")
     except Exception as e:
       print(f"Error saving:{e}")
@@ -146,19 +153,19 @@ class MakeupWorld:
               if product.replace(" ","").isalpha():
                 break
               else:
-                print("Invalid input! Product should only contains alphabets")
+                print("Invalid input! Product should only contain alphabets")
             while True:
               color=input("Enter color name: ").strip()
               if color.replace(" ","").isalpha():
                 break
               else:
-                print("Invalid input! Color should only contains alphabets")
+                print("Invalid input! Color should only contain alphabets")
             while True:
               price=input("Enter product price: ").strip()
               if price.isdigit():
                 break
               else:
-                print("Invalid input! Price should only contains numbers")
+                print("Invalid input! Price should only contain numbers")
             while True:
               company=input("Enter product company: ").strip()
               if company.replace(" ","").isalpha():
@@ -170,13 +177,20 @@ class MakeupWorld:
               if use.replace(" ","").isalpha():
                 break
               else:
-                print("Invalid input! Use should only contains alphabets")
+                print("Invalid input! Use should only contain alphabets")
+            while True:
+              stock=input("Enter how much stock is left: ").strip()
+              if stock.isdigit():
+                break
+              else:
+                print("Invalid input! Stock should only contain numbers")
             
             new_lines.append(f"Product:{product}\n")
             new_lines.append(f"Color:{color}\n")
             new_lines.append(f"Price:{price}\n")
             new_lines.append(f"Company:{company}\n")
             new_lines.append(f"Use:{use}\n")
+            new_lines.append(f"Stock:{stock}\n")
             new_lines.append("---------------------------\n")
           else:
             new_lines.extend(block+ ["---------------------------\n"])
@@ -230,6 +244,21 @@ class MakeupWorld:
     if not found:
       print("No products found")
 
+  def list_product_stock(self):
+    try:
+      with open(self.filename,"r",encoding="UTF-8") as f:
+        lines=f.readlines()
+    except FileNotFoundError:
+      print("No file found")
+      return
+    products_stock= [(line.strip().replace("Product:", ""), next((l.strip().replace("Stock:", "") for l in lines[i+1:i+6] if l.startswith("Stock:")), "0")) for i, line in enumerate(lines) if line.startswith("Product:")]
+    if products_stock:
+      print("All Product Names and Stock")
+      for idx,(product, stock) in enumerate(products_stock,1):
+        print(f"{idx}. {product} - Stock: {stock}")
+    else:
+      print("No product found")
+
 if __name__ == "__main__":
   obj=MakeupWorld()
   while True:
@@ -239,8 +268,9 @@ if __name__ == "__main__":
     print("4.Edit product")
     print("5.List all product names")
     print("6.List all products")
-    print("7.Exit")
-    choice=input("Enter your choice(1-7): ")
+    print("7.List all product stock")
+    print("8.Exit")
+    choice=input("Enter your choice(1-8): ")
     if choice == '1':
       obj.add_product()
     elif choice == '2':
@@ -254,6 +284,8 @@ if __name__ == "__main__":
     elif choice == "6":
       obj.print_all_products()
     elif choice == "7":
+      obj.list_product_stock()
+    elif choice == "8":
       print("Exiting Makeup world. Goodbye!")
       break
     else:
